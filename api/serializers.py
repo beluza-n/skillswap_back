@@ -267,6 +267,7 @@ class RegistrationSerializer(serializers.Serializer):
 
 class ProfileUpdateSerializer(serializers.Serializer):
     email = serializers.EmailField(max_length=150, required=False)
+    password = serializers.CharField(min_length=8, write_only=True, required=False)
     name = serializers.CharField(max_length=150, required=False)
     birth_date = serializers.DateField(required=False, allow_null=True)
     gender = serializers.ChoiceField(choices=Profile.Gender.choices, required=False, allow_null=True)
@@ -293,10 +294,17 @@ class ProfileUpdateSerializer(serializers.Serializer):
     def update(self, instance, validated_data):
         with transaction.atomic():
             email = validated_data.pop("email", None)
+            password = validated_data.pop("password", None)
+            user_fields = []
             if email is not None:
                 instance.username = email
                 instance.email = email
-                instance.save(update_fields=["username", "email"])
+                user_fields.extend(["username", "email"])
+            if password is not None:
+                instance.set_password(password)
+                user_fields.append("password")
+            if user_fields:
+                instance.save(update_fields=user_fields)
             profile = instance.profile
             for field, value in validated_data.items():
                 setattr(profile, field, value)
