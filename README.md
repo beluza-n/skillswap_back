@@ -72,7 +72,7 @@ Git. Для PythonAnywhere скопируйте `deploy/pythonanywhere_wsgi.py` 
 DJANGO_DEBUG=0
 DJANGO_SECRET_KEY=ваш_случайный_секретный_ключ
 DJANGO_ALLOWED_HOSTS=beluza.pythonanywhere.com
-CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,https://skillswap-59-2.github.io
 SKILLSWAP_MOCK_PASSWORD=ваш_общий_пароль_для_моков
 ```
 
